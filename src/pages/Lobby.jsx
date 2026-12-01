@@ -1,9 +1,12 @@
 import React from 'react'
+import Sidebar from '../components/Lobby/Sidebar'
 
 const Lobby = () => {
   return (
+
     <div>
-        Lobby
+      <Sidebar />
+      Lobby
     </div>
   )
 }

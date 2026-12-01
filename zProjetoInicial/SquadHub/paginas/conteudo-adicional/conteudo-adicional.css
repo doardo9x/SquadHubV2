@@ -1,0 +1,96 @@
+/* Fundo, tipografia e texto geral da página */
+body {
+    min-height: 100vh;
+    color: var(--cor-texto-principal);
+    background: var(--cor-fundo-padrao);
+    font-family: var(--fonte-principal);
+    line-height: 1.6;
+}
+
+@keyframes conteudo-surgir-de-baixo {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+main {
+    animation: conteudo-surgir-de-baixo .65s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main { animation: none; }
+}
+
+@keyframes revelar-da-direita {
+    from { opacity: 0; transform: translateX(32px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        main > section,
+        main article {
+            animation: revelar-da-direita linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 80%;
+        }
+    }
+}
+
+/* Rótulos de seção */
+.sobretitulo {
+    color: #c66bff;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+/* Cards das funcionalidades e evolução do projeto */
+.cartao-historia,
+.cartao-valor,
+.cartao-evolucao {
+    color: #fff;
+    background: #17171e;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+}
+
+/* Hierarquia e contraste do texto nos cards */
+.cartao-historia p,
+.cartao-valor p,
+.cartao-evolucao p {
+    color: #c4c4ce;
+    line-height: 1.7;
+}
+
+/* Numeração dos recursos implementados */
+.numero-roteiro {
+    color: #c66bff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+/* Listas dos objetivos planejados */
+.lista-futuras {
+    padding-left: 1.2rem;
+    color: #c4c4ce;
+}
+
+.lista-futuras li + li {
+    margin-top: 0.35rem;
+}
+
+/* Destaques roxos nas listas */
+.lista-futuras li::marker {
+    color: #c66bff;
+}
+
+/* Aviso de que os itens estão planejados */
+.nota-planejamento {
+    color: #d8b4fe;
+}
+
+/* Destaque visual para a evolução do projeto */
+.cartao-evolucao {
+    background: radial-gradient(circle at 100% 0, rgba(160, 32, 240, 0.2), transparent 55%), #17171e;
+}
