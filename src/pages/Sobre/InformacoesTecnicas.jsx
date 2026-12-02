@@ -1,5 +1,3 @@
-import React from 'react'
-
 const InformacoesTecnicas = () => {
   return (
     <div>

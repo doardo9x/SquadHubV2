@@ -1,0 +1,55 @@
+{
+  "lobbyActions": {
+    "enter": { "label": "Em breve", "to": "/em-breve" }
+  },
+  "games": [
+    {
+      "id": "fc", "name": "EA SPORTS FC", "acronym": "FC", "icon": "controller", "description": "Monte seu time e entre em campo", "theme": "fc",
+      "rooms": [
+        { "id": "fc-elite", "name": "Rumo ao Elite", "players": 4, "capacity": 10, "category": "Ranqueado", "platform": "PC / Console", "participants": ["J", "M", "R"] },
+        { "id": "fc-casual", "name": "Casual / Divers\u00e3o", "players": 7, "capacity": 10, "category": "Casual", "platform": "PC / Console", "participants": ["A", "L", "C"] },
+        { "id": "fc-clubs", "name": "Pro Clubs", "players": 3, "capacity": 10, "category": "Pro Clubs", "platform": "Console", "participants": ["P", "G", "T"] },
+        { "id": "fc-friends", "name": "Partida entre amigos", "players": 5, "capacity": 10, "category": "Casual", "platform": "Console", "participants": ["B", "D", "V"] }
+      ]
+    },
+    {
+      "id": "cs", "name": "Counter-Strike 2", "acronym": "CS2", "icon": "target", "description": "T\u00e1tica, estrat\u00e9gia e muita a\u00e7\u00e3o", "theme": "cs",
+      "rooms": [
+        { "id": "cs-ranked", "name": "Competitivo", "players": 5, "capacity": 10, "category": "Ranqueado", "platform": "PC", "participants": ["N", "F", "R"] },
+        { "id": "cs-casual", "name": "Casual / Divers\u00e3o", "players": 8, "capacity": 10, "category": "Casual", "platform": "PC", "participants": ["C", "V", "J"] },
+        { "id": "cs-training", "name": "Aula / Treino", "players": 4, "capacity": 10, "category": "Treino", "platform": "PC", "participants": ["G", "H", "M"] }
+      ]
+    },
+    {
+      "id": "valorant", "name": "VALORANT", "acronym": "V", "icon": "bolt", "description": "Coordena\u00e7\u00e3o e habilidade em equipe", "theme": "valorant",
+      "rooms": [
+        { "id": "valorant-ranked", "name": "Ranked", "players": 6, "capacity": 10, "category": "Ranqueado", "platform": "PC", "participants": ["A", "M", "V"] },
+        { "id": "valorant-casual", "name": "Casual / Divers\u00e3o", "players": 4, "capacity": 10, "category": "Casual", "platform": "PC", "participants": ["R", "S", "T"] },
+        { "id": "valorant-training", "name": "Treino e Evolu\u00e7\u00e3o", "players": 3, "capacity": 10, "category": "Treino", "platform": "PC", "participants": ["J", "D", "L"] }
+      ]
+    }
+  ],
+  "onlinePlayers": [
+    { "id": "zninja", "name": "zNinja", "initial": "Z", "status": "Jogando CS2", "theme": "cyan", "game": "target" },
+    { "id": "lukz", "name": "Lukz", "initial": "L", "status": "No lobby - EA FC", "theme": "purple", "game": "controller" },
+    { "id": "m4thz", "name": "M4thz", "initial": "M", "status": "Jogando Valorant", "theme": "red", "game": "bolt" },
+    { "id": "carolfps", "name": "CarolFPS", "initial": "C", "status": "Online agora", "theme": "green", "game": "person" },
+    { "id": "itzgabs", "name": "iTzGabs", "initial": "G", "status": "No lobby - CS2", "theme": "orange", "game": "target" }
+  ],
+  "rankedPlayers": [
+    { "id": "player01", "name": "Player01", "victories": 15 },
+    { "id": "player02", "name": "Player02", "victories": 12 },
+    { "id": "player03", "name": "Player03", "victories": 8 },
+    { "id": "player04", "name": "Player04", "victories": 5 },
+    { "id": "player05", "name": "Player05", "victories": 2 }
+  ],
+  "featuredLobby": {
+    "game": "VALORANT", "name": "Ranked - Diamante+", "players": 5, "capacity": 5, "voice": true, "status": "Lobby cheio"
+  },
+  "quickActions": [
+    { "id": "create", "icon": "plus", "title": "Criar um lobby", "description": "Dispon\u00edvel em breve", "to": "/em-breve" },
+    { "id": "search", "icon": "search", "title": "Buscar jogadores", "description": "Dispon\u00edvel em breve", "to": "/em-breve" },
+    { "id": "explore", "icon": "grid", "title": "Explorar lobbies", "description": "Veja grupos por jogo", "to": "#sugestoes" }
+  ],
+  "onlinePlayerCount": 128
+}
