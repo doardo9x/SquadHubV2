@@ -5,6 +5,7 @@ import Footer from '../../components/Footer'
 const classeCartao = 'h-full rounded-2xl border border-white/[.08] bg-[#17171e] p-5 text-white sm:p-6'
 const classeDescricao = 'mb-0 leading-[1.7] text-[#c4c4ce]'
 
+// Icones iniciais dos cards
 function IconeTecnico({ nome }) {
   return (
     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[rgba(139,61,255,.12)] text-[#b47cff]">
@@ -13,38 +14,26 @@ function IconeTecnico({ nome }) {
   )
 }
 
-function Aviso({ children, className = '' }) {
-  return (
-    <div className={`flex items-start gap-3 rounded-xl border border-[rgba(198,107,255,.25)] bg-[rgba(139,61,255,.12)] p-4 text-[#e9d5ff] ${className}`} role="note">
-      <svg className="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" />
-      </svg>
-      <span>{children}</span>
-    </div>
-  )
-}
-
-function CabecalhoSecao({ rotulo, titulo, descricao, id }) {
-  return (
-    <div className="mb-6">
-      <span className="text-[.76rem] font-bold tracking-[.12em] text-[#c66bff]">{rotulo}</span>
-      <h2 id={id} className="mt-2 mb-2 text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-tight">{titulo}</h2>
-      {descricao && <p className="mb-0 text-[#c4c4ce]">{descricao}</p>}
-    </div>
-  )
-}
-
 const InformacoesTecnicas = () => {
-  const [tecnologias, setTecnologias] = useState([])
+  const [tecnologiasUtilizadas, setTecnologiasUtilizadas] = useState([])
+  const [EstruturaSite, SetEstruturaSite] = useState([])
 
   useEffect(() => {
     const buscarTecnologias = async () => {
       const resposta = await fetch('/data/TecnologiasUtilizadas.json')
       const dados = await resposta.json()
-      setTecnologias(dados.tecnologias)
+      setTecnologiasUtilizadas(dados.tecnologias)
     }
 
     buscarTecnologias()
+
+    const BuscarEstruturaSite = async () => {
+      const resposta = await fetch('/data/EstruturaSite.json')
+      const dados = await resposta.json()
+      SetEstruturaSite(dados.arquitetura)
+    }
+
+    BuscarEstruturaSite()
   }, [])
 
   return (
@@ -65,7 +54,10 @@ const InformacoesTecnicas = () => {
         </section>
 
         <section className="border-t border-white/[.12] py-12 revelar-ao-rolar" aria-labelledby="sobre-projeto-titulo">
-          <CabecalhoSecao rotulo="VISÃO GERAL" titulo="Sobre o projeto" id="sobre-projeto-titulo" />
+          <div className="mb-6">
+            <span className="text-[.76rem] font-bold tracking-[.12em] text-[#c66bff]">VISÃO GERAL</span>
+            <h2 id="sobre-projeto-titulo" className="mt-2 mb-2 text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-tight">Sobre o projeto</h2>
+          </div>
           <div className="max-w-[850px] space-y-4 text-white">
             <p className="mb-0">O SquadHub é uma plataforma que busca aproximar jogadores, facilitar a formação de equipes e organizar lobbies para partidas online.</p>
             <p className="mb-0">A proposta é reunir em uma interface os espaços para explorar salas e conhecer a ideia de uma comunidade gamer. Esta versão apresenta a estrutura visual e interações frontend demonstrativas.</p>
@@ -73,9 +65,12 @@ const InformacoesTecnicas = () => {
         </section>
 
         <section className="border-t border-white/[.12] py-12 revelar-ao-rolar" aria-labelledby="tecnologias-titulo">
-          <CabecalhoSecao rotulo="FERRAMENTAS" titulo="Tecnologias utilizadas" id="tecnologias-titulo" />
+          <div className="mb-6">
+            <span className="text-[.76rem] font-bold tracking-[.12em] text-[#c66bff]">FERRAMENTAS</span>
+            <h2 id="tecnologias-titulo" className="mt-2 mb-2 text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-tight">Tecnologias utilizadas</h2>
+          </div>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {tecnologias.map((tecnologia) => (
+            {tecnologiasUtilizadas.map((tecnologia) => (
               <article key={tecnologia.nome} className="revelar-ao-rolar">
                 <div className={`${classeCartao} flex gap-3`}>
                   <IconeTecnico nome={tecnologia.nome} />
@@ -92,21 +87,33 @@ const InformacoesTecnicas = () => {
         </section>
 
         <section className="border-t border-white/[.12] py-12 revelar-ao-rolar" aria-labelledby="estrutura-titulo">
-          <CabecalhoSecao rotulo="ARQUITETURA" titulo="Organização dos arquivos" descricao="As pastas separam páginas, recursos compartilhados e partes específicas da experiência." id="estrutura-titulo" />
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-            <article className="revelar-ao-rolar"><div className={`${classeCartao} border-l-[3px] border-l-[#8b3dff]`}><strong className="font-mono text-[#d8b4fe]">paginas/</strong><p className="mt-2 mb-0 text-[#c4c4ce]">Reúne as páginas HTML do projeto e seus recursos específicos.</p></div></article>
-            <article className="revelar-ao-rolar"><div className={`${classeCartao} border-l-[3px] border-l-[#8b3dff]`}><strong className="font-mono text-[#d8b4fe]">componentes/</strong><p className="mt-2 mb-0 text-[#c4c4ce]">Contém scripts e estilos compartilhados, como menu lateral, cabeçalho e rodapé.</p></div></article>
-            <article className="revelar-ao-rolar"><div className={`${classeCartao} border-l-[3px] border-l-[#8b3dff]`}><strong className="font-mono text-[#d8b4fe]">estilos/</strong><p className="mt-2 mb-0 text-[#c4c4ce]">Guarda estilos globais e variáveis visuais reutilizadas pelas páginas.</p></div></article>
-            <article className="revelar-ao-rolar"><div className={`${classeCartao} border-l-[3px] border-l-[#8b3dff]`}><strong className="font-mono text-[#d8b4fe]">imagens/</strong><p className="mt-2 mb-0 text-[#c4c4ce]">Armazena imagens do projeto, incluindo a marca usada na navegação.</p></div></article>
-            <article className="revelar-ao-rolar"><div className={`${classeCartao} border-l-[3px] border-l-[#8b3dff]`}><strong className="font-mono text-[#d8b4fe]">paginas/lobby/dados/</strong><p className="mt-2 mb-0 text-[#c4c4ce]">Mantém separados os dados demonstrativos de salas, jogadores e ranking.</p></div></article>
-            <article className="revelar-ao-rolar"><div className={`${classeCartao} border-l-[3px] border-l-[#8b3dff]`}><strong className="font-mono text-[#d8b4fe]">paginas/lobby/componentes/</strong><p className="mt-2 mb-0 text-[#c4c4ce]">Gera a apresentação visual das seções, cards de lobby e linhas de ranking.</p></div></article>
-            <article className="revelar-ao-rolar"><div className={`${classeCartao} border-l-[3px] border-l-[#8b3dff]`}><strong className="font-mono text-[#d8b4fe]">paginas/lobby/logica/</strong><p className="mt-2 mb-0 text-[#c4c4ce]">Agrupa funções de cálculo e ordenação do ranking e sua inicialização.</p></div></article>
+          <div className="mb-6">
+            <span className="text-[.76rem] font-bold tracking-[.12em] text-[#c66bff]">ARQUITETURA</span>
+            <h2 id="estrutura-titulo" className="mt-2 mb-2 text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-tight">Organização dos arquivos</h2>
+            <p className="mb-0 text-[#c4c4ce]">As pastas separam páginas, recursos compartilhados e partes específicas da experiência.</p>
           </div>
-          <Aviso className="mt-4">No Lobby, dados, componentes visuais e lógica JavaScript ficam em pastas distintas, facilitando a manutenção e evitando misturar responsabilidades.</Aviso>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+            {EstruturaSite.map((item) => (
+              <article key={`${item.tipo}-${item.nome}`} className="revelar-ao-rolar">
+                <div className={`${classeCartao} border-l-[3px] border-l-[#8b3dff]`}>
+                  <strong className="font-mono text-[#d8b4fe]">{item.nome}</strong>
+                  <p className="mt-1 mb-0 text-sm text-[#b47cff]">{item.tipo}</p>
+                  <p className="mt-2 mb-0 text-[#c4c4ce]">{item.descricao}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="mt-4 flex items-start gap-3 rounded-xl border border-[rgba(198,107,255,.25)] bg-[rgba(139,61,255,.12)] p-4 text-[#e9d5ff]" role="note">
+            <svg className="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>
+            <span>No Lobby, dados, componentes visuais e lógica JavaScript ficam em pastas distintas, facilitando a manutenção e evitando misturar responsabilidades.</span>
+          </div>
         </section>
 
         <section className="border-t border-white/[.12] py-12 revelar-ao-rolar" aria-labelledby="recursos-titulo">
-          <CabecalhoSecao rotulo="JAVASCRIPT NA PRÁTICA" titulo="Funcionalidades e recursos técnicos" id="recursos-titulo" />
+          <div className="mb-6">
+            <span className="text-[.76rem] font-bold tracking-[.12em] text-[#c66bff]">JAVASCRIPT NA PRÁTICA</span>
+            <h2 id="recursos-titulo" className="mt-2 mb-2 text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-tight">Funcionalidades e recursos técnicos</h2>
+          </div>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <article className="revelar-ao-rolar"><div className={classeCartao}><h3 className="mb-2 text-lg font-medium"><span className="mr-2 text-[#c66bff]" aria-hidden="true">◈</span>Formulário de cadastro</h3><p className={classeDescricao}>O script verifica tamanho mínimo, maiúscula, minúscula, número e caractere especial; compara senha e confirmação; e permite exibir ou ocultar os campos.</p></div></article>
             <article className="revelar-ao-rolar"><div className={classeCartao}><h3 className="mb-2 text-lg font-medium"><span className="mr-2 text-[#c66bff]" aria-hidden="true">▦</span>Lobby montado dinamicamente</h3><p className={classeDescricao}>Dados de exemplo são transformados em seções e cards. Cada carrossel horizontal navega por sua própria trilha.</p></div></article>
@@ -119,10 +126,16 @@ const InformacoesTecnicas = () => {
         <section className="border-t border-white/[.12] py-12 revelar-ao-rolar" aria-labelledby="limites-titulo">
           <div className="grid gap-4 lg:grid-cols-12 lg:items-stretch">
             <div className="lg:col-span-8">
-              <CabecalhoSecao rotulo="ESTADO ATUAL" titulo="Limitações técnicas" id="limites-titulo" />
+              <div className="mb-6">
+                <span className="text-[.76rem] font-bold tracking-[.12em] text-[#c66bff]">ESTADO ATUAL</span>
+                <h2 id="limites-titulo" className="mt-2 mb-2 text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-tight">Limitações técnicas</h2>
+              </div>
               <p className="mb-0 text-[#c4c4ce]">A versão atual é um protótipo frontend. Não há autenticação real nem banco de dados conectado. Jogadores, lobbies e pontuações são demonstrativos; recursos que dependem de servidor ainda não estão conectados.</p>
             </div>
-            <Aviso className="items-center lg:col-span-4">As interfaces de login e cadastro não criam nem salvam contas reais.</Aviso>
+            <div className="flex items-center gap-3 rounded-xl border border-[rgba(198,107,255,.25)] bg-[rgba(139,61,255,.12)] p-4 text-[#e9d5ff] lg:col-span-4" role="note">
+              <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>
+              <span>As interfaces de login e cadastro não criam nem salvam contas reais.</span>
+            </div>
           </div>
         </section>
       </main>
