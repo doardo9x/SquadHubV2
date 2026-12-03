@@ -4,14 +4,17 @@ const temaDosJogos = {
   fc: {
     icone: 'bg-[#24d67e1f] text-[#62efa4]',
     cartao: 'bg-[radial-gradient(ellipse_at_18%_20%,rgba(39,148,83,.16),transparent_50%)]',
+    sigla: 'bg-[linear-gradient(135deg,rgba(36,214,126,.28),rgba(8,10,14,.92))] text-[#8fffc3] shadow-[0_0_18px_rgba(36,214,126,.16)]',
   },
   cs: {
     icone: 'bg-[#ffa41c1f] text-[#ffc04d]',
     cartao: 'bg-[radial-gradient(ellipse_at_80%_15%,rgba(164,104,36,.14),transparent_50%)]',
+    sigla: 'bg-[linear-gradient(135deg,rgba(255,164,28,.3),rgba(8,10,14,.92))] text-[#ffd27a] shadow-[0_0_18px_rgba(255,164,28,.16)]',
   },
   valorant: {
     icone: 'bg-[#ff345f1f] text-[#ff6682]',
     cartao: 'bg-[radial-gradient(ellipse_at_80%_15%,rgba(182,28,69,.14),transparent_50%)]',
+    sigla: 'bg-[linear-gradient(135deg,rgba(255,52,95,.3),rgba(8,10,14,.92))] text-[#ff9baa] shadow-[0_0_18px_rgba(255,52,95,.18)]',
   },
 }
 
@@ -40,7 +43,9 @@ const LobbiesSugeridos = ({ jogos, botaoLobby }) => {
               {jogo.salas.map((sala) => (
                 <article key={sala.id} className="revelar-ao-rolar">
                   <div className={`flex min-h-[172px] flex-col rounded-2xl bg-[#17171e] p-4 ${tema.cartao}`}>
-                    <span className="text-sm font-bold">{jogo.sigla}</span>
+                    <span className={`grid h-10 w-10 place-items-center rounded-xl  text-xs font-bold ${tema.sigla}`} aria-label={`Ícone de ${jogo.nome}`}>
+                      {jogo.sigla}
+                    </span>
                     <h3 className="mt-3 text-[.95rem]">{sala.nome}</h3>
                     <p className="my-2 text-xs text-[#d1cce3]">{sala.jogadores}/{sala.capacidade} jogadores</p>
                     <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">

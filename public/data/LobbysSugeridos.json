@@ -21,7 +21,7 @@
           "nome": "Rumo ao Elite",
           "jogadores": 4,
           "capacidade": 10,
-          "categoria": "Ranqueado",
+          "categoria": "Ranked",
           "plataforma": "PC / Console",
           "participantes": ["J", "M", "R"]
         },
@@ -42,15 +42,6 @@
           "categoria": "Pro Clubs",
           "plataforma": "Console",
           "participantes": ["P", "G", "T"]
-        },
-        {
-          "id": "fc-friends",
-          "nome": "Partida entre amigos",
-          "jogadores": 5,
-          "capacidade": 10,
-          "categoria": "Casual",
-          "plataforma": "Console",
-          "participantes": ["B", "D", "V"]
         }
       ]
     },
@@ -68,7 +59,7 @@
           "nome": "Competitivo",
           "jogadores": 5,
           "capacidade": 10,
-          "categoria": "Ranqueado",
+          "categoria": "Ranked",
           "plataforma": "PC",
           "participantes": ["N", "F", "R"]
         },
@@ -106,7 +97,7 @@
           "nome": "Ranked",
           "jogadores": 6,
           "capacidade": 10,
-          "categoria": "Ranqueado",
+          "categoria": "Ranked",
           "plataforma": "PC",
           "participantes": ["A", "M", "V"]
         },
