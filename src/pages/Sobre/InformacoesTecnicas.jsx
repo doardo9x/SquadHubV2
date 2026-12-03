@@ -1,15 +1,14 @@
+import { useEffect, useState } from 'react'
 import SideBarGeral from '../../components/SideBarGeral'
 import Footer from '../../components/Footer'
 
 const classeCartao = 'h-full rounded-2xl border border-white/[.08] bg-[#17171e] p-5 text-white sm:p-6'
 const classeDescricao = 'mb-0 leading-[1.7] text-[#c4c4ce]'
 
-function IconeTecnico({ children }) {
+function IconeTecnico({ nome }) {
   return (
     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[rgba(139,61,255,.12)] text-[#b47cff]">
-      <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        {children}
-      </svg>
+      <span className="text-sm font-semibold" aria-hidden="true">{nome.slice(0, 2).toUpperCase()}</span>
     </span>
   )
 }
@@ -36,6 +35,18 @@ function CabecalhoSecao({ rotulo, titulo, descricao, id }) {
 }
 
 const InformacoesTecnicas = () => {
+  const [tecnologias, setTecnologias] = useState([])
+
+  useEffect(() => {
+    const buscarTecnologias = async () => {
+      const resposta = await fetch('/data/TecnologiasUtilizadas.json')
+      const dados = await resposta.json()
+      setTecnologias(dados.tecnologias)
+    }
+
+    buscarTecnologias()
+  }, [])
+
   return (
     <div className="min-h-screen bg-[#0b0b0f] font-sans leading-[1.6] text-white">
       <SideBarGeral />
@@ -64,14 +75,19 @@ const InformacoesTecnicas = () => {
         <section className="border-t border-white/[.12] py-12 revelar-ao-rolar" aria-labelledby="tecnologias-titulo">
           <CabecalhoSecao rotulo="FERRAMENTAS" titulo="Tecnologias utilizadas" id="tecnologias-titulo" />
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-            <article className="revelar-ao-rolar"><div className={`${classeCartao} flex gap-3`}><IconeTecnico><path d="m8 3-5 9 5 9m8-18 5 9-5 9m-2-16-4 14" /></IconeTecnico><div><h3 className="mt-1 mb-2 text-xl font-medium">HTML5</h3><p className={classeDescricao}>Estrutura as páginas, formulários e seções, usando elementos semânticos para organizar o conteúdo.</p></div></div></article>
-            <article className="revelar-ao-rolar"><div className={`${classeCartao} flex gap-3`}><IconeTecnico><path d="m12 3 2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1L12 3Z" /></IconeTecnico><div><h3 className="mt-1 mb-2 text-xl font-medium">CSS3</h3><p className={classeDescricao}>Define a identidade visual, cores, animações e ajustes responsivos que complementam o Bootstrap.</p></div></div></article>
-            <article className="revelar-ao-rolar"><div className={`${classeCartao} flex gap-3`}><IconeTecnico><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14" /></IconeTecnico><div><h3 className="mt-1 mb-2 text-xl font-medium">JavaScript</h3><p className={classeDescricao}>Adiciona interatividade, valida formulários, manipula o DOM, gera elementos do Lobby e calcula o ranking demonstrativo.</p></div></div></article>
-            <article className="revelar-ao-rolar"><div className={`${classeCartao} flex gap-3`}><IconeTecnico><rect x="3" y="3" width="8" height="8" rx="1" /><rect x="13" y="3" width="8" height="8" rx="1" /><rect x="3" y="13" width="8" height="8" rx="1" /><rect x="13" y="13" width="8" height="8" rx="1" /></IconeTecnico><div><h3 className="mt-1 mb-2 text-xl font-medium">Bootstrap 5.3.8</h3><p className={classeDescricao}>Fornece o grid responsivo e componentes usados em formulários, botões, espaçamentos e no menu lateral.</p></div></div></article>
-            <article className="revelar-ao-rolar"><div className={`${classeCartao} flex gap-3`}><IconeTecnico><circle cx="12" cy="12" r="9" /><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" /></IconeTecnico><div><h3 className="mt-1 mb-2 text-xl font-medium">Bootstrap Icons</h3><p className={classeDescricao}>Disponibiliza os ícones usados para identificar ações, jogos e seções da interface.</p></div></div></article>
-            <article className="revelar-ao-rolar"><div className={`${classeCartao} flex gap-3`}><IconeTecnico><path d="M4 5h16M12 5v14m-5 0h10" /></IconeTecnico><div><h3 className="mt-1 mb-2 text-xl font-medium">Google Fonts — Fredoka</h3><p className={classeDescricao}>Carrega a família Fredoka, adotada como tipografia da identidade visual do SquadHub.</p></div></div></article>
-            <article className="revelar-ao-rolar"><div className={`${classeCartao} flex gap-3`}><IconeTecnico><path d="m3 17 6-6 4 4 8-9M15 6h6v6" /></IconeTecnico><div><h3 className="mt-1 mb-2 text-xl font-medium">Figma</h3><p className={classeDescricao}>Ferramenta utilizada para elaborar wireframes e protótipos visuais do projeto.</p></div></div></article>
-            <article className="revelar-ao-rolar"><div className={`${classeCartao} flex gap-3`}><IconeTecnico><path d="M16 18a4 4 0 0 0 0-8h-1a6 6 0 1 0-11 3m2 2 3 3 3-3m-3 3v-8" /></IconeTecnico><div><h3 className="mt-1 mb-2 text-xl font-medium">Git e GitHub</h3><p className={classeDescricao}>Apoiam o versionamento do código, a organização de branches e a colaboração entre integrantes.</p></div></div></article>
+            {tecnologias.map((tecnologia) => (
+              <article key={tecnologia.nome} className="revelar-ao-rolar">
+                <div className={`${classeCartao} flex gap-3`}>
+                  <IconeTecnico nome={tecnologia.nome} />
+                  <div>
+                    <h3 className="mt-1 mb-1 text-xl font-medium">{tecnologia.nome}</h3>
+                    {tecnologia.categoria && <p className="mb-2 text-sm text-[#b47cff]">{tecnologia.categoria}</p>}
+                    {tecnologia.versao && <p className="mb-2 text-sm text-white/60">Versão {tecnologia.versao}</p>}
+                    <p className={classeDescricao}>{tecnologia.descricao}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
