@@ -1,19 +1,14 @@
 import { useEffect, useState } from 'react'
 import SideBarGeral from '../../components/SideBarGeral'
 import Footer from '../../components/Footer'
+import TecnologiaCard from '../../components/Sobre/TecnologiaCard'
+import ArquiteturaSiteCard from '../../components/Sobre/ArquiteturaSiteCard'
 
 const classeCartao = 'h-full rounded-2xl border border-white/[.08] bg-[#17171e] p-5 text-white sm:p-6'
 const classeDescricao = 'mb-0 leading-[1.7] text-[#c4c4ce]'
 
-// Icones iniciais dos cards
-function IconeTecnico({ nome }) {
-  return (
-    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[rgba(139,61,255,.12)] text-[#b47cff]">
-      <span className="text-sm font-semibold" aria-hidden="true">{nome.slice(0, 2).toUpperCase()}</span>
-    </span>
-  )
-}
 
+// API SIMULADA BUSCANDO DO JSON
 const InformacoesTecnicas = () => {
   const [tecnologiasUtilizadas, setTecnologiasUtilizadas] = useState([])
   const [EstruturaSite, SetEstruturaSite] = useState([])
@@ -38,9 +33,11 @@ const InformacoesTecnicas = () => {
 
   return (
     <div className="min-h-screen bg-[#0b0b0f] font-sans leading-[1.6] text-white">
+
       <SideBarGeral />
 
       <main className="mx-auto w-full max-w-[1140px] animate-lobby-entrada px-4 motion-reduce:animate-none">
+
         <section className="py-12 revelar-ao-rolar" aria-labelledby="titulo-informacoes-tecnicas">
           <div className="py-4 lg:py-8">
             <span className="text-[.76rem] font-bold tracking-[.12em] text-[#c66bff]">DESENVOLVIMENTO</span>
@@ -64,28 +61,23 @@ const InformacoesTecnicas = () => {
           </div>
         </section>
 
+
+        {/* Tecnologias Utilizadas - Dinamico */}
         <section className="border-t border-white/[.12] py-12 revelar-ao-rolar" aria-labelledby="tecnologias-titulo">
           <div className="mb-6">
             <span className="text-[.76rem] font-bold tracking-[.12em] text-[#c66bff]">FERRAMENTAS</span>
             <h2 id="tecnologias-titulo" className="mt-2 mb-2 text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-tight">Tecnologias utilizadas</h2>
           </div>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+
             {tecnologiasUtilizadas.map((tecnologia) => (
-              <article key={tecnologia.nome} className="revelar-ao-rolar">
-                <div className={`${classeCartao} flex gap-3`}>
-                  <IconeTecnico nome={tecnologia.nome} />
-                  <div>
-                    <h3 className="mt-1 mb-1 text-xl font-medium">{tecnologia.nome}</h3>
-                    {tecnologia.categoria && <p className="mb-2 text-sm text-[#b47cff]">{tecnologia.categoria}</p>}
-                    {tecnologia.versao && <p className="mb-2 text-sm text-white/60">Versão {tecnologia.versao}</p>}
-                    <p className={classeDescricao}>{tecnologia.descricao}</p>
-                  </div>
-                </div>
-              </article>
+              <TecnologiaCard key={tecnologia.nome} tecnologia={tecnologia} />
             ))}
+            
           </div>
         </section>
 
+        {/* Arquitetura - Dinamico */}
         <section className="border-t border-white/[.12] py-12 revelar-ao-rolar" aria-labelledby="estrutura-titulo">
           <div className="mb-6">
             <span className="text-[.76rem] font-bold tracking-[.12em] text-[#c66bff]">ARQUITETURA</span>
@@ -93,15 +85,11 @@ const InformacoesTecnicas = () => {
             <p className="mb-0 text-[#c4c4ce]">As pastas separam páginas, recursos compartilhados e partes específicas da experiência.</p>
           </div>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+
             {EstruturaSite.map((item) => (
-              <article key={`${item.tipo}-${item.nome}`} className="revelar-ao-rolar">
-                <div className={`${classeCartao} border-l-[3px] border-l-[#8b3dff]`}>
-                  <strong className="font-mono text-[#d8b4fe]">{item.nome}</strong>
-                  <p className="mt-1 mb-0 text-sm text-[#b47cff]">{item.tipo}</p>
-                  <p className="mt-2 mb-0 text-[#c4c4ce]">{item.descricao}</p>
-                </div>
-              </article>
+              <ArquiteturaSiteCard key={`${item.tipo}-${item.nome}`} item={item} />
             ))}
+
           </div>
           <div className="mt-4 flex items-start gap-3 rounded-xl border border-[rgba(198,107,255,.25)] bg-[rgba(139,61,255,.12)] p-4 text-[#e9d5ff]" role="note">
             <svg className="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>
