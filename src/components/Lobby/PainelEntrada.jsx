@@ -1,4 +1,14 @@
+import { useState } from 'react'
+
 const PainelEntrada = () => {
+  const [code, setCode] = useState('')
+  const [message, setMessage] = useState('')
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    setMessage(`A busca pelo código ${code.trim()} ainda não está disponível nesta demonstração.`)
+  }
+
   return (
     <section className="mb-6 rounded-2xl bg-[linear-gradient(100deg,#24132d,#111)] p-4 md:p-6" aria-labelledby="titulo-entrada-lobby">
       <div className="grid items-center gap-4 lg:grid-cols-[5fr_7fr]">
@@ -9,12 +19,13 @@ const PainelEntrada = () => {
             <p className="text-sm text-[#aaaaaa]">A busca por código estará disponível em breve.</p>
           </div>
         </div>
-        <div className="flex min-w-0 items-center gap-2">
+        <form className="flex min-w-0 flex-col gap-2 sm:flex-row" onSubmit={handleSubmit}>
           <label className="sr-only" htmlFor="codigo-lobby">Código do lobby</label>
-          <input id="codigo-lobby" type="text" placeholder="Ex.: ABCD-1234" maxLength={9} disabled className="min-h-11 min-w-0 flex-1 rounded-md border border-white/10 bg-[#292929] px-3 text-sm text-white placeholder:text-[#88819e] disabled:cursor-not-allowed disabled:opacity-70" />
-          <button type="button" disabled className="shrink-0 rounded-md bg-[#a020f0] px-4 py-2.5 text-sm text-white disabled:cursor-not-allowed disabled:opacity-70">Em breve</button>
-        </div>
+          <input id="codigo-lobby" type="text" name="codigo" value={code} onChange={(event) => setCode(event.target.value)} placeholder="Ex.: ABCD-1234" maxLength={9} autoComplete="off" required aria-describedby="codigo-lobby-status" className="min-h-11 min-w-0 flex-1 rounded-md border border-white/10 bg-[#292929] px-3 text-sm text-white placeholder:text-[#88819e] focus:border-[#c66bff] focus:outline-none focus:ring-2 focus:ring-[#8d19f62e]" />
+          <button type="submit" className="shrink-0 rounded-md bg-[#a020f0] px-4 py-2.5 text-sm text-white transition-colors hover:bg-[#8a1bd1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c66bff]">Verificar código</button>
+        </form>
       </div>
+      <p id="codigo-lobby-status" className="mt-3 text-sm text-[#d1cce3]" aria-live="polite">{message}</p>
     </section>
   )
 }

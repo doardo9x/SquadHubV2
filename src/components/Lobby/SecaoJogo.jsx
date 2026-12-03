@@ -1,41 +1,57 @@
-const SecaoJogo = () => {
+import { useEffect, useRef, useState } from 'react'
+import LobbyCard from './LobbyCard'
+
+const SecaoJogo = ({ game, joinedRooms, onToggleJoin }) => {
+  const trackRef = useRef(null)
+  const [canGoBack, setCanGoBack] = useState(false)
+  const [canGoForward, setCanGoForward] = useState(false)
+  const trackId = `${game.id}-lobbies`
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return undefined
+
+    const updateControls = () => {
+      const maxScroll = track.scrollWidth - track.clientWidth
+      setCanGoBack(track.scrollLeft > 1)
+      setCanGoForward(maxScroll > 1 && track.scrollLeft < maxScroll - 1)
+    }
+
+    updateControls()
+    track.addEventListener('scroll', updateControls, { passive: true })
+    window.addEventListener('resize', updateControls)
+    return () => {
+      track.removeEventListener('scroll', updateControls)
+      window.removeEventListener('resize', updateControls)
+    }
+  }, [game.salas])
+
+  const moveTrack = (direction) => {
+    if (trackRef.current) {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      trackRef.current.scrollBy({ left: trackRef.current.clientWidth * direction, behavior: reducedMotion ? 'auto' : 'smooth' })
+    }
+  }
+
   return (
-    <>
-      <section id="fc" className="mb-4 pb-5" aria-labelledby="fc-title">
-        <div className="mb-3 flex items-center gap-3 max-sm:gap-[.6rem]">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#24d67e1f] text-[1.4rem] text-[#62efa4]" aria-hidden="true">♧</span>
-          <div className="min-w-0"><h2 id="fc-title" className="text-lg font-semibold max-sm:text-base">EA SPORTS FC</h2><p className="text-sm text-[#aaaaaa] max-sm:text-xs">Monte seu time e entre em campo</p></div>
-          <span className="ml-auto shrink-0 text-xs text-[#aaaaaa]">4 lobbies</span>
+    <section id={game.id} className="mb-4 pb-5" aria-labelledby={`${game.id}-title`}>
+      <div className="mb-3 flex items-center gap-3 max-sm:gap-[.6rem]">
+        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-[1.4rem] ${game.id === 'fc' ? 'bg-[#24d67e1f] text-[#62efa4]' : game.id === 'cs' ? 'bg-[#ffa41c1f] text-[#ffc04d]' : 'bg-[#ff345f1f] text-[#ff6682]'}`} aria-hidden="true">{game.icone}</span>
+        <div className="min-w-0"><h2 id={`${game.id}-title`} className="text-lg font-semibold max-sm:text-base">{game.nome}</h2><p className="text-sm text-[#aaaaaa] max-sm:text-xs">{game.descricao}</p></div>
+        <span className="ml-auto shrink-0 text-xs text-[#aaaaaa]">{game.salas.length} {game.salas.length === 1 ? 'lobby' : 'lobbies'}</span>
+      </div>
+      <div className="relative -mx-3">
+        <button type="button" onClick={() => moveTrack(-1)} disabled={!canGoBack} aria-controls={trackId} aria-label={`Lobbies anteriores de ${game.nome}`} className="absolute left-0 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/70 text-2xl text-white shadow-lg disabled:invisible focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c66bff]">‹</button>
+        <div ref={trackRef} id={trackId} tabIndex={0} aria-label={`Lobbies de ${game.nome}`} className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-reduce:scroll-auto">
+          {game.salas.map((room) => (
+            <div key={room.id} className="min-w-0 flex-[0_0_100%] snap-start sm:flex-[0_0_calc((100%_-_1rem)/2)] 2xl:flex-[0_0_calc((100%_-_2rem)/3)]">
+              <LobbyCard game={game} room={room} joined={joinedRooms.has(room.id)} onToggleJoin={onToggleJoin} />
+            </div>
+          ))}
         </div>
-        <div className="relative -mx-3">
-          <button type="button" disabled aria-label="Lobbies anteriores de EA SPORTS FC" className="absolute left-0 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/70 text-2xl text-white shadow-lg disabled:invisible">‹</button>
-          <div aria-label="Lobbies de EA SPORTS FC" className="flex gap-4 overflow-hidden px-3">
-            <div className="min-w-0 flex-[0_0_100%] sm:flex-[0_0_calc((100%_-_1rem)/2)] 2xl:flex-[0_0_calc((100%_-_2rem)/3)]"><div className="relative isolate flex min-h-[172px] flex-col overflow-hidden rounded-2xl bg-[#17171e] bg-[radial-gradient(ellipse_at_18%_20%,rgba(39,148,83,.16),transparent_50%)] p-4"><span className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-xl bg-black/60 text-sm font-bold">FC</span><div className="pl-14"><h3 className="text-[.95rem]">Rumo ao Elite</h3><p className="my-2 text-xs text-[#d1cce3]">4/10 jogadores</p><span className="rounded-full bg-[#292929] px-2 py-1 text-[.66rem] text-[#d2b3ff]">Ranqueado</span><span className="ml-1 rounded-full bg-[#292929] px-2 py-1 text-[.66rem] text-[#d2b3ff]">PC / Console</span></div><div className="mt-auto flex items-center justify-between pt-4"><div className="flex"><span className="grid h-6 w-6 place-items-center rounded-full bg-[#685b80] text-xs">J</span><span className="-ml-1 grid h-6 w-6 place-items-center rounded-full bg-[#685b80] text-xs">M</span><span className="-ml-1 grid h-6 w-6 place-items-center rounded-full bg-[#685b80] text-xs">R</span></div><button type="button" disabled className="rounded bg-[#a020f0] px-2 py-1 text-xs disabled:opacity-70">Em breve →</button></div></div></div>
-            <div className="hidden min-w-0 flex-[0_0_100%] sm:block sm:flex-[0_0_calc((100%_-_1rem)/2)] 2xl:flex-[0_0_calc((100%_-_2rem)/3)]"><div className="flex min-h-[172px] flex-col rounded-2xl bg-[radial-gradient(ellipse_at_18%_20%,rgba(39,148,83,.16),transparent_50%)] bg-[#17171e] p-4"><span className="text-sm font-bold">FC</span><h3 className="mt-3 text-[.95rem]">Casual / Diversão</h3><p className="my-2 text-xs text-[#d1cce3]">7/10 jogadores</p><div className="mt-auto flex justify-between"><span className="text-xs text-[#d2b3ff]">Casual · PC / Console</span><button type="button" disabled className="rounded bg-[#a020f0] px-2 py-1 text-xs disabled:opacity-70">Em breve →</button></div></div></div>
-            <div className="hidden min-w-0 flex-[0_0_100%] 2xl:block 2xl:flex-[0_0_calc((100%_-_2rem)/3)]"><div className="flex min-h-[172px] flex-col rounded-2xl bg-[radial-gradient(ellipse_at_18%_20%,rgba(39,148,83,.16),transparent_50%)] bg-[#17171e] p-4"><span className="text-sm font-bold">FC</span><h3 className="mt-3 text-[.95rem]">Pro Clubs</h3><p className="my-2 text-xs text-[#d1cce3]">3/10 jogadores</p><div className="mt-auto flex justify-between"><span className="text-xs text-[#d2b3ff]">Pro Clubs · Console</span><button type="button" disabled className="rounded bg-[#a020f0] px-2 py-1 text-xs disabled:opacity-70">Em breve →</button></div></div></div>
-          </div>
-          <button type="button" disabled aria-label="Próximos lobbies de EA SPORTS FC" className="absolute right-0 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/70 text-2xl text-white shadow-lg disabled:invisible">›</button>
-        </div>
-      </section>
-
-      <section id="cs" className="mb-4 pb-5" aria-labelledby="cs-title">
-        <div className="mb-3 flex items-center gap-3 max-sm:gap-[.6rem]"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#ffa41c1f] text-[1.4rem] text-[#ffc04d]" aria-hidden="true">⊕</span><div className="min-w-0"><h2 id="cs-title" className="text-lg font-semibold max-sm:text-base">Counter-Strike 2</h2><p className="text-sm text-[#aaaaaa] max-sm:text-xs">Tática, estratégia e muita ação</p></div><span className="ml-auto shrink-0 text-xs text-[#aaaaaa]">3 lobbies</span></div>
-        <div className="relative -mx-3"><button type="button" disabled aria-label="Lobbies anteriores de Counter-Strike 2" className="absolute left-0 top-1/2 z-10 h-10 w-10 -translate-y-1/2 rounded-full bg-black/70 text-2xl disabled:invisible">‹</button><div aria-label="Lobbies de Counter-Strike 2" className="flex gap-4 overflow-hidden px-3">
-          <div className="min-w-0 flex-[0_0_100%] sm:flex-[0_0_calc((100%_-_1rem)/2)] 2xl:flex-[0_0_calc((100%_-_2rem)/3)]"><div className="flex min-h-[172px] flex-col rounded-2xl bg-[radial-gradient(ellipse_at_80%_15%,rgba(164,104,36,.14),transparent_50%)] bg-[#17171e] p-4"><span className="text-sm font-bold">CS2</span><h3 className="mt-3 text-[.95rem]">Competitivo</h3><p className="my-2 text-xs text-[#d1cce3]">5/10 jogadores</p><div className="mt-auto flex justify-between"><span className="text-xs text-[#d2b3ff]">Ranqueado · PC</span><button type="button" disabled className="rounded bg-[#a020f0] px-2 py-1 text-xs disabled:opacity-70">Em breve →</button></div></div></div>
-          <div className="hidden min-w-0 flex-[0_0_100%] sm:block sm:flex-[0_0_calc((100%_-_1rem)/2)] 2xl:flex-[0_0_calc((100%_-_2rem)/3)]"><div className="flex min-h-[172px] flex-col rounded-2xl bg-[radial-gradient(ellipse_at_80%_15%,rgba(164,104,36,.14),transparent_50%)] bg-[#17171e] p-4"><span className="text-sm font-bold">CS2</span><h3 className="mt-3 text-[.95rem]">Casual / Diversão</h3><p className="my-2 text-xs text-[#d1cce3]">8/10 jogadores</p><div className="mt-auto flex justify-between"><span className="text-xs text-[#d2b3ff]">Casual · PC</span><button type="button" disabled className="rounded bg-[#a020f0] px-2 py-1 text-xs disabled:opacity-70">Em breve →</button></div></div></div>
-          <div className="hidden min-w-0 flex-[0_0_100%] 2xl:block 2xl:flex-[0_0_calc((100%_-_2rem)/3)]"><div className="flex min-h-[172px] flex-col rounded-2xl bg-[radial-gradient(ellipse_at_80%_15%,rgba(164,104,36,.14),transparent_50%)] bg-[#17171e] p-4"><span className="text-sm font-bold">CS2</span><h3 className="mt-3 text-[.95rem]">Aula / Treino</h3><p className="my-2 text-xs text-[#d1cce3]">4/10 jogadores</p><div className="mt-auto flex justify-between"><span className="text-xs text-[#d2b3ff]">Treino · PC</span><button type="button" disabled className="rounded bg-[#a020f0] px-2 py-1 text-xs disabled:opacity-70">Em breve →</button></div></div></div>
-        </div><button type="button" disabled aria-label="Próximos lobbies de Counter-Strike 2" className="absolute right-0 top-1/2 z-10 h-10 w-10 -translate-y-1/2 rounded-full bg-black/70 text-2xl disabled:invisible">›</button></div>
-      </section>
-
-      <section id="valorant" className="mb-4 pb-5" aria-labelledby="valorant-title">
-        <div className="mb-3 flex items-center gap-3 max-sm:gap-[.6rem]"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#ff345f1f] text-[1.4rem] text-[#ff6682]" aria-hidden="true">ϟ</span><div className="min-w-0"><h2 id="valorant-title" className="text-lg font-semibold max-sm:text-base">VALORANT</h2><p className="text-sm text-[#aaaaaa] max-sm:text-xs">Coordenação e habilidade em equipe</p></div><span className="ml-auto shrink-0 text-xs text-[#aaaaaa]">3 lobbies</span></div>
-        <div className="relative -mx-3"><button type="button" disabled aria-label="Lobbies anteriores de VALORANT" className="absolute left-0 top-1/2 z-10 h-10 w-10 -translate-y-1/2 rounded-full bg-black/70 text-2xl disabled:invisible">‹</button><div aria-label="Lobbies de VALORANT" className="flex gap-4 overflow-hidden px-3">
-          <div className="min-w-0 flex-[0_0_100%] sm:flex-[0_0_calc((100%_-_1rem)/2)] 2xl:flex-[0_0_calc((100%_-_2rem)/3)]"><div className="flex min-h-[172px] flex-col rounded-2xl bg-[radial-gradient(ellipse_at_80%_15%,rgba(182,28,69,.14),transparent_50%)] bg-[#17171e] p-4"><span className="text-sm font-bold">V</span><h3 className="mt-3 text-[.95rem]">Ranked</h3><p className="my-2 text-xs text-[#d1cce3]">6/10 jogadores</p><div className="mt-auto flex justify-between"><span className="text-xs text-[#d2b3ff]">Ranqueado · PC</span><button type="button" disabled className="rounded bg-[#a020f0] px-2 py-1 text-xs disabled:opacity-70">Em breve →</button></div></div></div>
-          <div className="hidden min-w-0 flex-[0_0_100%] sm:block sm:flex-[0_0_calc((100%_-_1rem)/2)] 2xl:flex-[0_0_calc((100%_-_2rem)/3)]"><div className="flex min-h-[172px] flex-col rounded-2xl bg-[radial-gradient(ellipse_at_80%_15%,rgba(182,28,69,.14),transparent_50%)] bg-[#17171e] p-4"><span className="text-sm font-bold">V</span><h3 className="mt-3 text-[.95rem]">Casual / Diversão</h3><p className="my-2 text-xs text-[#d1cce3]">4/10 jogadores</p><div className="mt-auto flex justify-between"><span className="text-xs text-[#d2b3ff]">Casual · PC</span><button type="button" disabled className="rounded bg-[#a020f0] px-2 py-1 text-xs disabled:opacity-70">Em breve →</button></div></div></div>
-          <div className="hidden min-w-0 flex-[0_0_100%] 2xl:block 2xl:flex-[0_0_calc((100%_-_2rem)/3)]"><div className="flex min-h-[172px] flex-col rounded-2xl bg-[radial-gradient(ellipse_at_80%_15%,rgba(182,28,69,.14),transparent_50%)] bg-[#17171e] p-4"><span className="text-sm font-bold">V</span><h3 className="mt-3 text-[.95rem]">Treino e Evolução</h3><p className="my-2 text-xs text-[#d1cce3]">3/10 jogadores</p><div className="mt-auto flex justify-between"><span className="text-xs text-[#d2b3ff]">Treino · PC</span><button type="button" disabled className="rounded bg-[#a020f0] px-2 py-1 text-xs disabled:opacity-70">Em breve →</button></div></div></div>
-        </div><button type="button" disabled aria-label="Próximos lobbies de VALORANT" className="absolute right-0 top-1/2 z-10 h-10 w-10 -translate-y-1/2 rounded-full bg-black/70 text-2xl disabled:invisible">›</button></div>
-      </section>
-    </>
+        <button type="button" onClick={() => moveTrack(1)} disabled={!canGoForward} aria-controls={trackId} aria-label={`Próximos lobbies de ${game.nome}`} className="absolute right-0 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/70 text-2xl text-white shadow-lg disabled:invisible focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c66bff]">›</button>
+      </div>
+    </section>
   )
 }
 

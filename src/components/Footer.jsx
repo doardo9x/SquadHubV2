@@ -4,12 +4,12 @@ const Footer = () => {
             <div className="flex flex-col md:flex-row justify-between items-center gap-3">
                 <div className="text-center md:text-left">
                     <strong>SquadHub</strong>
-                    <p className="text-secondary mb-0">
+                    <p className="mb-0 text-white/60">
                         Encontre sua squad. Jogue junto.
                     </p>
                 </div>
 
-                <p className="text-secondary mb-0">
+                <p className="mb-0 text-white/60">
                     Projeto FIAP · 2026
                 </p>
             </div>

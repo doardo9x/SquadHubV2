@@ -1,0 +1,88 @@
+.informational-page {
+  background: #0b0b0f;
+  font-family: "Fredoka", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+.informational-content {
+  animation: conteudo-surgir-de-baixo 0.65s ease-out both;
+}
+
+.sobretitulo {
+  color: #c66bff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.informational-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cartao-historia,
+.cartao-valor,
+.cartao-evolucao {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: #17171e;
+}
+
+.cartao-valor {
+  padding: 1.25rem;
+}
+
+.numero-roteiro {
+  color: #c66bff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.lista-futuras {
+  padding-left: 1.2rem;
+  color: #c4c4ce;
+}
+
+.lista-futuras li + li {
+  margin-top: 0.35rem;
+}
+
+.lista-futuras li::marker {
+  color: #c66bff;
+}
+
+.nota-planejamento {
+  color: #d8b4fe;
+}
+
+.cartao-evolucao {
+  background: radial-gradient(circle at 100% 0, rgba(160, 32, 240, 0.2), transparent 55%), #17171e;
+}
+
+@keyframes conteudo-surgir-de-baixo {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes revelar-da-direita {
+  from { opacity: 0; transform: translateX(32px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .informational-content > section,
+    .informational-content article {
+      animation: revelar-da-direita linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .informational-content {
+    animation: none;
+  }
+}

@@ -1,0 +1,70 @@
+.em-breve-page {
+  background: #0b0b0f;
+  font-family: "Fredoka", system-ui, sans-serif;
+}
+
+.em-breve-page main::before,
+.em-breve-page main::after {
+  position: absolute;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.em-breve-page main::before {
+  top: -180px;
+  left: -120px;
+  width: 500px;
+  height: 500px;
+  background: rgba(160, 32, 240, 0.18);
+  filter: blur(130px);
+}
+
+.em-breve-page main::after {
+  right: -100px;
+  bottom: -180px;
+  width: 450px;
+  height: 450px;
+  background: rgba(198, 107, 255, 0.1);
+  filter: blur(120px);
+}
+
+.em-breve-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background: rgba(23, 23, 30, 0.72);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px);
+}
+
+.em-breve-link {
+  border: 1px solid rgba(160, 32, 240, 0.45);
+  background: rgba(255, 255, 255, 0.02);
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.em-breve-link:hover {
+  transform: translateY(-3px);
+  border-color: #a020f0;
+  background: rgba(160, 32, 240, 0.15);
+  box-shadow: 0 8px 25px rgba(139, 61, 255, 0.18);
+}
+
+.em-breve-link:focus-visible {
+  outline: 2px solid #c66bff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .em-breve-card {
+    width: 92%;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .em-breve-link {
+    transition: none;
+  }
+}
