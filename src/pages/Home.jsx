@@ -110,7 +110,7 @@ const Home = () => {
       <SideBarGeral />
 
       <div className="relative z-10 flex min-h-screen flex-1 flex-col">
-        <main className="flex min-h-[calc(100vh-72px)] flex-1 items-center px-4 py-6 md:px-6">
+        <main className="flex min-h-[calc(100vh-72px)] flex-1 animate-lobby-entrada items-center px-4 py-6 motion-reduce:animate-none md:px-6">
           <div className="mx-auto flex w-full max-w-[820px] justify-center">
             <section className="mx-auto w-full max-w-[650px] text-center" aria-labelledby="titulo-inicio">
               <div className="mb-4">

@@ -3,6 +3,18 @@
 
 @theme {
   --font-sans: "Fredoka", sans-serif;
+  --animate-lobby-entrada: lobby-surgir-de-baixo 650ms ease-out both;
+}
+
+@keyframes lobby-surgir-de-baixo {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 body {

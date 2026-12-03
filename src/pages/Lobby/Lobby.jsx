@@ -21,7 +21,7 @@ const Lobby = () => {
 
       <div className="flex min-h-screen flex-col xl:ml-[220px]">
 
-        <main className="w-full flex-1 px-3 py-6 md:px-6">
+        <main className="w-full flex-1 animate-lobby-entrada px-3 py-6 motion-reduce:animate-none md:px-6">
           <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(300px,1fr)]">
 
             {/* Centro da pagina */}
