@@ -10,7 +10,7 @@ import AcoesRapidas from '../components/Lobby/AcoesRapidas'
 const Lobby = () => {
   return (
 
-    <div className="min-h-screen bg-[radial-gradient(circle_at_100%_50%,rgba(153,30,197,.22),transparent_55%),radial-gradient(circle_at_0_100%,rgba(120,15,170,.16),transparent_40%),#0b0b0f] text-[#f7f4ff]">
+    <div className="fundo-lobby min-h-screen text-[#f7f4ff]">
 
       {/* menu lateral fixo*/}
       <Sidebar />
@@ -18,7 +18,7 @@ const Lobby = () => {
 
       <div className="flex min-h-screen flex-col xl:ml-[220px]">
 
-        <main className="w-full flex-1 px-3 py-6 md:px-6 bg-[#0b0b0f]">
+        <main className="w-full flex-1 px-3 py-6 md:px-6">
           <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(300px,1fr)]">
 
             {/* Centro da pagina */}
