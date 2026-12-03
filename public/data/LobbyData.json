@@ -2,6 +2,8 @@
   "lobbyActions": {
     "enter": { "label": "Em breve", "to": "/em-breve" }
   },
+
+  
   "games": [
     {
       "id": "fc", "name": "EA SPORTS FC", "acronym": "FC", "icon": "controller", "description": "Monte seu time e entre em campo", "theme": "fc",

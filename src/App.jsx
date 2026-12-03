@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 // Páginas principais
 import Home from './pages/Home'
-import Lobby from './pages/Lobby'
+import Lobby from './pages/Lobby/Lobby'
 import EmBreve from './pages/EmBreve'
 
 // Autenticação
@@ -22,7 +22,7 @@ const App = () => {
       <Routes>
         {/* Paginas Principais */}
         <Route path="/" element={<Home />} />
-        <Route path="/lobby" element={<Lobby />} />
+        <Route path="/lobby/lobby" element={<Lobby />} />
 
         {/* Autenticação */}
         <Route path="/login" element={<Login />} />

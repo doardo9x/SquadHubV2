@@ -4,7 +4,7 @@ import logoSquadHub from '../assets/images/logo-squadhub.png'
 
 const linksNavegacao = [
   { icone: 'inicio', texto: 'Início', destino: '/' },
-  { icone: 'lobby', texto: 'Lobby', destino: '/lobby' },
+  { icone: 'lobby', texto: 'Lobby', destino: '/lobby/lobby' },
   { icone: 'grupos', texto: 'Grupos', complemento: 'Em breve', destino: '/em-breve' },
   { icone: 'buscar', texto: 'Buscar jogadores', complemento: 'Em breve', destino: '/em-breve' },
   { icone: 'configuracoes', texto: 'Configurações', complemento: 'Em breve', destino: '/em-breve' },

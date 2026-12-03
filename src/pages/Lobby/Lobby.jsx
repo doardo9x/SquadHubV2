@@ -1,10 +1,13 @@
-import Sidebar from '../components/Lobby/Sidebar'
-import Footer from '../components/Footer'
-import AreaBuscarCodigo from '../components/Lobby/AreaBuscarCodigo'
-import SecaoJogo from '../components/Lobby/SecaoJogo'
-import RankingComunidade from '../components/Lobby/RankingComunidade'
-import JogadoresOnline from '../components/Lobby/JogadoresOnline'
-import AcoesRapidas from '../components/Lobby/AcoesRapidas'
+import Sidebar from '../../components/Lobby/Sidebar'
+import Footer from '../../components/Footer'
+import AreaBuscarCodigo from '../../components/Lobby/AreaBuscarCodigo'
+import SecaoJogo from '../../components/Lobby/SecaoJogo'
+import RankingComunidade from '../../components/Lobby/RankingComunidade'
+import JogadoresOnline from '../../components/Lobby/JogadoresOnline'
+import AcoesRapidas from '../../components/Lobby/AcoesRapidas'
+
+
+
 
 
 const Lobby = () => {
