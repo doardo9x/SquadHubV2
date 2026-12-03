@@ -3,9 +3,10 @@ import logoSquadHub from '../assets/images/logo-squadhub.png'
 
 const linksDisponiveis = [
   { texto: 'Home', destino: '/' },
+  { texto: 'Lobby', destino: '/lobby' },
+  { texto: 'Login', destino: '/login' },
   { texto: 'Cadastro', destino: '/cadastro' },
   { texto: 'Informações técnicas', destino: '/sobre/informacoes-tecnicas' },
-  { texto: 'Retorno do cadastro', destino: '/retorno-cadastro' },
   { texto: 'Conteúdo adicional', destino: '/sobre/conteudo-adicional' },
 ]
 

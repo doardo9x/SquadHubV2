@@ -9,7 +9,6 @@ import EmBreve from './pages/EmBreve'
 // Autenticação
 import Login from './pages/Autenticacao/Login'
 import Cadastro from './pages/Autenticacao/Cadastro'
-import RetornoCadastro from './pages/Autenticacao/RetornoCadastro'
 
 // Sobre
 import ConteudoAdicional from './pages/Sobre/ConteudoAdicional'
@@ -22,12 +21,11 @@ const App = () => {
       <Routes>
         {/* Paginas Principais */}
         <Route path="/" element={<Home />} />
-        <Route path="/lobby/lobby" element={<Lobby />} />
+        <Route path="/lobby" element={<Lobby />} />
 
         {/* Autenticação */}
         <Route path="/login" element={<Login />} />
         <Route path="/cadastro" element={<Cadastro />} />
-        <Route path="/retorno-cadastro" element={<RetornoCadastro />} />
 
         {/* Outras páginas */}
         <Route path="/em-breve" element={<EmBreve />} />

@@ -4,7 +4,7 @@ import logoSquadHub from '../assets/images/logo-squadhub.png'
 
 const linksNavegacao = [
   { icone: 'inicio', texto: 'Início', destino: '/' },
-  { icone: 'lobby', texto: 'Lobby', destino: '/lobby/lobby' },
+  { icone: 'lobby', texto: 'Lobby', destino: '/lobby' },
   { icone: 'grupos', texto: 'Grupos', complemento: 'Em breve', destino: '/em-breve' },
   { icone: 'buscar', texto: 'Buscar jogadores', complemento: 'Em breve', destino: '/em-breve' },
   { icone: 'configuracoes', texto: 'Configurações', complemento: 'Em breve', destino: '/em-breve' },
@@ -61,7 +61,7 @@ function SideBarGeral() {
     <>
       <button
         type="button"
-        className="fixed left-4 top-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 bg-[#212529] text-white shadow-sm transition-colors hover:bg-[#343a40] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c66bff]"
+        className="fixed left-4 top-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-md  bg-[#ffffff00] text-white shadow-sm transition-colors hover:bg-[#343a40] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c66bff]"
         aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
         aria-expanded={aberto}
         aria-controls="sidebar-geral"

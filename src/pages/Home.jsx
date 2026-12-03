@@ -127,7 +127,7 @@ const Home = () => {
                 <p className="mb-2"><span className="mr-[.55rem] inline-block h-[.6rem] w-[.6rem] rounded-full bg-[#37d987]" />247 lobbies disponíveis agora</p>
               </div>
               <Link
-                to="/lobby/lobby"
+                to="/lobby"
                 className="mt-4 inline-flex items-center rounded-lg bg-[#a020f0] px-4 py-2 text-xl text-white transition-colors hover:bg-[#8a1bd1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c66bff]"
               >
                 Ir para o lobby
