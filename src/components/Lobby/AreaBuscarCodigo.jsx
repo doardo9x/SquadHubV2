@@ -1,4 +1,4 @@
-const PainelEntrada = () => {
+const AreaBuscarCodigo = () => {
   return (
     <section className="mb-6 rounded-2xl bg-[linear-gradient(100deg,#24132d,#111)] p-4 md:p-6" aria-labelledby="titulo-entrada-lobby">
       <div className="grid items-center gap-4 lg:grid-cols-[5fr_7fr]">
@@ -19,4 +19,4 @@ const PainelEntrada = () => {
   )
 }
 
-export default PainelEntrada
+export default AreaBuscarCodigo

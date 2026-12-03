@@ -15,6 +15,7 @@ import RetornoCadastro from './pages/Autenticacao/RetornoCadastro'
 import ConteudoAdicional from './pages/Sobre/ConteudoAdicional'
 import InformacoesTecnicas from './pages/Sobre/InformacoesTecnicas'
 
+
 const App = () => {
   return (
     <BrowserRouter>
