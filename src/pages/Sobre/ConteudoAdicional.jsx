@@ -9,6 +9,7 @@ const classeDescricao = 'mb-0 leading-[1.7] text-[#c4c4ce]'
 const ConteudoAdicional = () => {
   const [funcionalidadesImplementadas, setFuncionalidadesImplementadas] = useState([])
   const [funcionalidadesFuturas, setFuncionalidadesFuturas] = useState([])
+  const [indiceFuncionalidade, setIndiceFuncionalidade] = useState(0)
 
   useEffect(() => {
     const buscarFuncionalidades = async () => {
@@ -20,6 +21,8 @@ const ConteudoAdicional = () => {
 
     buscarFuncionalidades()
   }, [])
+
+  const funcionalidadeAtual = funcionalidadesImplementadas[indiceFuncionalidade]
 
   return (
     <div className="min-h-screen bg-[#0b0b0f] font-sans leading-[1.6] text-white">
@@ -43,14 +46,36 @@ const ConteudoAdicional = () => {
             <p className="mb-0 text-[#c4c4ce]">Recursos presentes na interface atual, com dados e interações demonstrativos.</p>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {funcionalidadesImplementadas.map((funcionalidade, index) => (
-              <FuncionalidadeImplementadaCard
-                key={funcionalidade.nome}
-                funcionalidade={funcionalidade}
-                numero={String(index + 1).padStart(2, '0')}
-              />
-            ))}
+          <div className="mx-auto grid max-w-3xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3" role="region" aria-roledescription="carrossel" aria-label="Funcionalidades implementadas">
+            <button
+              type="button"
+              onClick={() => setIndiceFuncionalidade((indiceFuncionalidade - 1 + funcionalidadesImplementadas.length) % funcionalidadesImplementadas.length)}
+              disabled={!funcionalidadesImplementadas.length}
+              aria-label="Funcionalidade anterior"
+              className="grid h-10 w-10 place-items-center rounded-full bg-[#7724c833] text-2xl text-white transition-colors hover:bg-[#8e19f6] disabled:opacity-40"
+            >
+              ‹
+            </button>
+
+            {funcionalidadeAtual && (
+              <div aria-live="polite">
+                <FuncionalidadeImplementadaCard
+                  key={funcionalidadeAtual.nome}
+                  funcionalidade={funcionalidadeAtual}
+                  numero={String(indiceFuncionalidade + 1).padStart(2, '0')}
+                />
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setIndiceFuncionalidade((indiceFuncionalidade + 1) % funcionalidadesImplementadas.length)}
+              disabled={!funcionalidadesImplementadas.length}
+              aria-label="Próxima funcionalidade"
+              className="grid h-10 w-10 place-items-center rounded-full bg-[#7724c833] text-2xl text-white transition-colors hover:bg-[#8e19f6] disabled:opacity-40"
+            >
+              ›
+            </button>
           </div>
         </section>
 
