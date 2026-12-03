@@ -21,8 +21,8 @@ const Sidebar = () => {
       </nav>
       <div className="mt-auto shrink-0 border-t border-white/[.08] px-1 pb-1 pt-4">
         <p className="mb-2 px-2 text-[.65rem] font-semibold tracking-[.1em] text-[#aaaaaa]">CADASTRO</p>
-        <Link to="/cadastro" className="mb-2 flex items-center justify-center gap-2 rounded-lg border border-transparent bg-[#a020f0] px-3 py-2 text-sm text-white transition-colors hover:bg-[#8a1bd1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c66bff] active:brightness-90"><span aria-hidden="true">＋</span>Criar conta</Link>
-        <Link to="/login" className="flex items-center justify-center gap-2 rounded-lg border border-white/35 bg-transparent px-3 py-2 text-sm text-white transition-colors hover:bg-[#8e19f622] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c66bff] active:brightness-90"><span aria-hidden="true">↪</span>Entrar</Link>
+        <Link to="/cadastro" className="relative mb-2 flex w-full items-center justify-center rounded-lg border border-transparent bg-[#a020f0] px-3 py-2 text-sm text-white transition-colors hover:bg-[#8a1bd1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c66bff] active:brightness-90"><span className="absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">＋</span><span className="w-full text-center">Criar conta</span></Link>
+        <Link to="/login" className="relative flex w-full items-center justify-center rounded-lg border border-white/35 bg-transparent px-3 py-2 text-sm text-white transition-colors hover:bg-[#8e19f622] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c66bff] active:brightness-90"><span className="absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">↪</span><span className="w-full text-center">Entrar</span></Link>
       </div>
     </aside>
   )

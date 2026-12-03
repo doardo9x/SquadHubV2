@@ -16,19 +16,19 @@ const linksSobre = [
 ]
 
 function IconeMenu({ nome }) {
-  const caminhos = {
-    inicio: <><path d="m3 10 9-7 9 7" /><path d="M5 9v11h14V9M9 20v-6h6v6" /></>,
-    lobby: <><path d="M6 8h12a3 3 0 0 1 2.9 3.8l-1.1 4a2.5 2.5 0 0 1-4.2 1.1L14 15h-4l-1.6 1.9a2.5 2.5 0 0 1-4.2-1.1l-1.1-4A3 3 0 0 1 6 8Z" /><path d="M7 10v4m-2-2h4m7-1h.01M18 13h.01" /></>,
-    grupos: <><circle cx="9" cy="8" r="3" /><path d="M3 19v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M17 14a5 5 0 0 1 4 5" /></>,
-    buscar: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></>,
-    configuracoes: <><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1 1.2 1-1.5 2.6-1.5-.6a8 8 0 0 1-1.7 1l-.2 1.6h-3l-.3-1.6a8 8 0 0 1-1.7-1l-1.5.6-1.5-2.6 1.3-1.1a7 7 0 0 1 0-2l-1.3-1.1 1.5-2.6 1.5.6a8 8 0 0 1 1.7-1l.3-1.6h3l.2 1.6a8 8 0 0 1 1.7 1l1.5-.6 1.5 2.6-1.3 1.1a7 7 0 0 1 0 2Z" /></>,
-    conteudo: <><path d="M5 3h10l4 4v14H5z" /><path d="M14 3v5h5M8 12h8M8 16h8" /></>,
-    informacoes: <><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></>,
-    cadastro: <><circle cx="9" cy="7" r="4" /><path d="M2 21v-2a7 7 0 0 1 14 0v2m3-11v6m-3-3h6" /></>,
-    entrar: <><path d="M10 5 5 10l5 5M5 10h10a4 4 0 0 1 4 4v2" /></>,
+  const simbolos = {
+    inicio: '⌂',
+    lobby: '⌘',
+    grupos: '♧',
+    buscar: '⌕',
+    configuracoes: '⚙',
+    conteudo: '▤',
+    informacoes: 'ⓘ',
+    cadastro: '＋',
+    entrar: '↪',
   }
 
-  return <svg className="h-[1.1rem] w-[1.1rem] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{caminhos[nome]}</svg>
+  return <span className="w-[1.1rem] shrink-0 text-center" aria-hidden="true">{simbolos[nome]}</span>
 }
 
 function SideBarGeral() {
