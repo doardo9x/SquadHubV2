@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import logoSquadHub from '../assets/images/logo-squadhub.png'
+import SideBarGeral from '../components/SideBarGeral'
 
 
 function CeuEstrelado() {
@@ -106,6 +107,7 @@ const Home = () => {
   return (
     <div className="fundo-lobby relative flex min-h-screen flex-col overflow-hidden text-[#f7f4ff]">
       <CeuEstrelado />
+      <SideBarGeral />
 
       <div className="relative z-10 flex min-h-screen flex-1 flex-col">
         <main className="flex min-h-[calc(100vh-72px)] flex-1 items-center px-4 py-6 md:px-6">
