@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import Sidebar from '../../components/Lobby/Sidebar'
 import Footer from '../../components/Footer'
 import AreaBuscarCodigo from '../../components/Lobby/AreaBuscarCodigo'
@@ -7,10 +8,23 @@ import JogadoresOnline from '../../components/Lobby/JogadoresOnline'
 import AcoesRapidas from '../../components/Lobby/AcoesRapidas'
 
 
-
-
-
 const Lobby = () => {
+  const [jogos, setJogos] = useState([])
+  const [botaoLobby, setBotaoLobby] = useState(null)
+
+  useEffect(() => {
+    const buscarDadosLobby = async () => {
+      const resposta = await fetch('/data/LobbyData.json')
+      const dados = await resposta.json()
+      setJogos(dados.jogos)
+      setBotaoLobby(dados.configuracao.botaoLobby)
+    }
+
+    buscarDadosLobby()
+  }, [])
+
+
+
   return (
 
     <div className="fundo-lobby min-h-screen text-[#f7f4ff]">
@@ -31,7 +45,7 @@ const Lobby = () => {
 
               <div id="sugestoes" className="mb-3 flex items-end justify-between"><p className="mb-1 text-xs font-semibold uppercase tracking-[.12em] text-[#c66bff]">Lobbies sugeridos</p></div>
 
-              <SecaoJogo />
+              <SecaoJogo jogos={jogos} botaoLobby={botaoLobby} />
 
             </div>
 
