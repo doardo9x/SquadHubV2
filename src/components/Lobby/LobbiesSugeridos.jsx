@@ -15,7 +15,7 @@ const temaDosJogos = {
   },
 }
 
-const SecaoJogo = ({ jogos, botaoLobby }) => {
+const LobbiesSugeridos = ({ jogos, botaoLobby }) => {
   if (!botaoLobby) return null
 
   return (
@@ -71,4 +71,4 @@ const SecaoJogo = ({ jogos, botaoLobby }) => {
   )
 }
 
-export default SecaoJogo
+export default LobbiesSugeridos
