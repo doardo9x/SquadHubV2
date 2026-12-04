@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import SideBarGeral from '../../components/SideBarGeral'
+import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import TecnologiaCard from '../../components/Sobre/TecnologiaCard'
 import ArquiteturaSiteCard from '../../components/Sobre/ArquiteturaSiteCard'
@@ -34,7 +35,11 @@ const InformacoesTecnicas = () => {
   return (
     <div className="min-h-screen bg-[#0b0b0f] font-sans leading-[1.6] text-white">
 
-      <SideBarGeral />
+      <Header>
+        <SideBarGeral dentroHeader />
+      </Header>
+      <div className="h-14 sm:h-16" aria-hidden="true" />
+      <div className="h-14 sm:h-16" aria-hidden="true" />
 
       <main className="mx-auto w-full max-w-[1140px] animate-lobby-entrada px-4 motion-reduce:animate-none">
 
@@ -81,7 +86,7 @@ const InformacoesTecnicas = () => {
         <section className="border-t border-white/[.12] py-12 revelar-ao-rolar" aria-labelledby="estrutura-titulo">
           <div className="mb-6">
             <span className="text-[.76rem] font-bold tracking-[.12em] text-[#c66bff]">ARQUITETURA</span>
-            <h2 id="estrutura-titulo" className="mt-2 mb-2 text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-tight">Organização dos arquivos</h2>
+            <h2 id="estrutura-titulo" className="mt-2 mb-2 text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-tight">Estrutura e Organização</h2>
             <p className="mb-0 text-[#c4c4ce]">As pastas separam páginas, recursos compartilhados e partes específicas da experiência.</p>
           </div>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">

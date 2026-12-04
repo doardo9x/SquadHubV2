@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import SideBarGeral from '../../components/SideBarGeral'
+import Header from '../../components/Header'
 import logoSquadHub from '../../assets/images/logo-squadhub.png'
 import iconeCorreio from '../../assets/images/correio.svg'
 import iconeCadeado from '../../assets/images/cadeado.svg'
@@ -112,22 +113,30 @@ const Login = () => {
 
   return (
     <div className="relative flex min-h-screen flex-col bg-black font-sans text-white">
-      <SideBarGeral />
+      <div className="lg:hidden">
+        <Header>
+          <SideBarGeral dentroHeader />
+        </Header>
+      </div>
+      <div className="h-14 sm:h-16 lg:hidden" aria-hidden="true" />
+      <div className="hidden lg:block">
+        <SideBarGeral />
+      </div>
 
-      <main className="relative z-0 mx-auto grid min-h-screen w-full max-w-[1140px] flex-1 grid-cols-1 items-center px-4 py-6 lg:grid-cols-2 lg:px-10 lg:py-0">
+      <main className="relative z-0 mx-auto grid min-h-0 w-full max-w-[1140px] flex-1 grid-cols-1 grid-rows-[auto_1fr] px-4 py-2 lg:min-h-screen lg:grid-cols-2 lg:grid-rows-none lg:items-center lg:px-10 lg:py-0">
         <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_100%_50%,rgba(153,30,197,0.45)_0%,rgba(80,10,100,0.25)_25%,transparent_55%),radial-gradient(circle_at_0%_100%,rgba(120,15,170,0.35)_0%,transparent_40%)]" aria-hidden="true" />
 
-        <section className="flex items-center justify-center px-3 pb-3 pt-4 text-center lg:justify-start lg:pb-0 lg:pl-5 lg:pt-0 lg:text-left" aria-labelledby="boas-vindas">
+        <section className="flex items-center justify-center px-3 py-1 text-center lg:justify-start lg:py-0 lg:pl-5 lg:text-left" aria-labelledby="boas-vindas">
           <div className="w-full">
-            <img className="mx-auto mb-3 block w-1/4 min-w-[90px] max-w-[160px] lg:mx-0" src={logoSquadHub} alt="SquadHub" />
+            <img className="mx-auto mb-3 hidden w-1/4 min-w-[90px] max-w-[160px] lg:mx-0 lg:block" src={logoSquadHub} alt="SquadHub" />
             <h1 id="boas-vindas" className="mb-2 text-[26px] font-medium leading-[1.2] min-[481px]:text-[31px] max-[480px]:text-[26px]">BEM-VINDO DE VOLTA!</h1>
-            <p className="mx-auto m-0 max-w-[430px] text-base leading-[1.2] min-[481px]:text-xl lg:mx-0 max-[480px]:text-base">
+            <p className="mx-auto m-0 hidden max-w-[430px] text-base leading-[1.2] min-[481px]:text-xl lg:mx-0 lg:block max-[480px]:text-base">
               ENCONTRE SEU SQUAD E VOLTE A JOGAR.
             </p>
           </div>
         </section>
 
-        <section className="flex items-center justify-center px-3 py-3 lg:py-5" aria-labelledby="titulo-login">
+        <section className="flex items-center justify-center px-3 py-1 lg:py-5" aria-labelledby="titulo-login">
           <form className="w-full max-w-[440px]" noValidate onSubmit={enviarFormulario}>
             <div className="mb-3 lg:mb-4">
               <h2 id="titulo-login" className="m-0 text-[26px] font-semibold leading-[1.1] min-[481px]:text-[32px] max-[480px]:text-[26px]">

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import SideBarGeral from '../../components/SideBarGeral'
+import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import FuncionalidadeImplementadaCard from '../../components/Sobre/FuncionalidadeImplementadaCard'
 import FuncionalidadeFuturaCard from '../../components/Sobre/FuncionalidadeFuturaCard'
@@ -28,7 +29,11 @@ const ConteudoAdicional = () => {
 
   return (
     <div className="min-h-screen bg-[#0b0b0f] font-sans leading-[1.6] text-white">
-      <SideBarGeral />
+      <Header>
+        <SideBarGeral dentroHeader />
+      </Header>
+      <div className="h-14 sm:h-16" aria-hidden="true" />
+      <div className="h-14 sm:h-16" aria-hidden="true" />
 
       <main className="mx-auto w-full max-w-[1140px] animate-lobby-entrada px-4 motion-reduce:animate-none">
         <section className="py-12 revelar-ao-rolar" aria-labelledby="titulo-conteudo-adicional">
@@ -129,7 +134,7 @@ const ConteudoAdicional = () => {
           <div className="rounded-[18px] border border-white/[.08] bg-[radial-gradient(circle_at_100%_0,rgba(160,32,240,0.2),transparent_55%),#17171e] p-6 lg:p-12">
             <span className="text-[.76rem] font-bold tracking-[.12em] text-[#c66bff]">PRÓXIMOS PASSOS</span>
             <h2 id="evolucao-titulo" className="mt-2 mb-3 text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-tight">Evolução do projeto</h2>
-            <p className={classeDescricao}>O SquadHub está sendo desenvolvido gradualmente, começando pela estrutura visual e pelas funcionalidades frontend. No futuro, poderá evoluir para uma plataforma conectada a serviços reais.</p>
+            <p className={classeDescricao}>O SquadHub está sendo desenvolvido gradualmente, começando pela estrutura visual e pelas funcionalidades frontend. No futuro, deverá evoluir para uma plataforma conectada a serviços reais.</p>
           </div>
         </section>
       </main>

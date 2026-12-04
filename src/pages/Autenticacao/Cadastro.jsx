@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import SideBarGeral from '../../components/SideBarGeral'
+import Header from '../../components/Header'
 import logoSquadHub from '../../assets/images/logo-squadhub.png'
 import iconePessoa from '../../assets/images/pessoa.svg'
 import iconeCorreio from '../../assets/images/correio.svg'
@@ -236,7 +237,15 @@ const Cadastro = () => {
 
   return (
     <div className="relative flex min-h-screen flex-col bg-black font-sans text-white">
-      <SideBarGeral />
+      <div className="lg:hidden">
+        <Header>
+          <SideBarGeral dentroHeader />
+        </Header>
+      </div>
+      <div className="h-14 sm:h-16 lg:hidden" aria-hidden="true" />
+      <div className="hidden lg:block">
+        <SideBarGeral />
+      </div>
 
       <main
         className="relative z-0 mx-auto grid min-h-screen w-full max-w-[1140px] flex-1 grid-cols-1 content-start items-center px-4 py-6 lg:block lg:min-h-[var(--main-height)] lg:px-10 lg:py-0"
@@ -244,11 +253,11 @@ const Cadastro = () => {
       >
         <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_100%_50%,rgba(153,30,197,0.45)_0%,rgba(80,10,100,0.25)_25%,transparent_55%),radial-gradient(circle_at_0%_100%,rgba(120,15,170,0.35)_0%,transparent_40%)]" aria-hidden="true" />
 
-        <section ref={secaoApresentacaoRef} className="flex items-center justify-center px-3 pb-3 pt-4 text-center lg:absolute lg:left-0 lg:top-[var(--presentation-top)] lg:w-1/2 lg:justify-start lg:pb-0 lg:pl-5 lg:pt-0 lg:text-left" aria-labelledby="titulo-boas-vindas">
+        <section ref={secaoApresentacaoRef} className="flex items-center justify-center px-3 pb-3 pt-4 text-left lg:absolute lg:left-0 lg:top-[var(--presentation-top)] lg:w-1/2 lg:justify-start lg:pb-0 lg:pl-5 lg:pt-0" aria-labelledby="titulo-boas-vindas">
           <div className="w-full">
-            <img className="mx-auto mb-4 block w-1/4 min-w-[90px] max-w-[160px] lg:mx-0" src={logoSquadHub} alt="SquadHub" />
+            <img className="mx-auto mb-4 hidden w-1/4 min-w-[90px] max-w-[160px] lg:mx-0 lg:block" src={logoSquadHub} alt="SquadHub" />
             <h1 id="titulo-boas-vindas" className="mb-2 text-[25px] font-medium leading-[1.2] min-[481px]:text-[30px] text-[#991ec5]">BEM-VINDO!</h1>
-            <p className="mx-auto m-0 max-w-[430px] text-[15px] font-normal leading-[1.2] min-[481px]:text-lg lg:mx-0">
+            <p className="mx-auto m-0 hidden max-w-[430px] text-[15px] font-normal leading-[1.2] min-[481px]:text-lg lg:mx-0 lg:block">
               ENCONTRE JOGADORES, FORME SQUAD<br className="hidden lg:block" /> E EVOLUA NO JOGO.
             </p>
           </div>
@@ -271,7 +280,7 @@ const Cadastro = () => {
               <h2 id="titulo-formulario" className="m-0 text-[26px] font-semibold leading-[1.1] min-[481px]:text-[32px]">
                 CRIE SUA <span className="text-[#991ec5]">CONTA</span>
               </h2>
-              <p className="mt-[3px] text-[9px] font-light text-[#dddddd]">
+              <p className="mt-[3px] hidden text-[9px] font-light text-[#dddddd] xl:block">
                 DÊ O PRIMEIRO PASSO PARA FAZER<br /> PARTE DO SQUADHUB
               </p>
             </div>

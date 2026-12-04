@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import Sidebar from '../../components/Lobby/Sidebar'
+import SideBarGeral from '../../components/SideBarGeral'
+import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import AreaBuscarCodigo from '../../components/Lobby/AreaBuscarCodigo'
 import LobbiesSugeridos from '../../components/Lobby/LobbiesSugeridos'
@@ -32,11 +34,21 @@ const Lobby = () => {
       {/* menu lateral fixo*/}
       <Sidebar />
 
+      <div className="xl:hidden">
+        <Header>
+          <SideBarGeral dentroHeader />
+        </Header>
+      </div>
+      <div className="h-14 sm:h-16 xl:hidden" aria-hidden="true" />
 
       <div className="flex min-h-screen flex-col xl:ml-[220px]">
 
-        <main className="w-full flex-1 animate-lobby-entrada px-3 py-6 motion-reduce:animate-none md:px-6">
-          <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(300px,1fr)]">
+        <main className="w-full flex-1 py-6">
+          <section className="mb-6 w-full border-b border-white/[.12] px-3 pb-4 md:px-6" aria-label="Saudação">
+            <h1 className="m-0 text-xl font-semibold sm:text-2xl">Olá, visitante</h1>
+          </section>
+
+          <div className="mx-auto grid w-full grid-cols-1 gap-6 px-3 md:px-6 xl:grid-cols-[minmax(0,2fr)_minmax(300px,1fr)]">
 
             {/* Centro da pagina */}
             <div className="min-w-0">

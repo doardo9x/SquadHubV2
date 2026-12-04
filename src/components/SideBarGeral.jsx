@@ -31,7 +31,7 @@ function IconeMenu({ nome }) {
   return <span className="w-[1.1rem] shrink-0 text-center" aria-hidden="true">{simbolos[nome]}</span>
 }
 
-function SideBarGeral() {
+function SideBarGeral({ dentroHeader = false }) {
   const [menuMontado, setMenuMontado] = useState(false)
   const [fechando, setFechando] = useState(false)
   const temporizadorFechamento = useRef(null)
@@ -93,7 +93,7 @@ function SideBarGeral() {
       `}</style>
       <button
         type="button"
-        className="fixed left-4 top-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-md  bg-[#ffffff00] text-white shadow-sm transition-colors hover:bg-[#343a40] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c66bff]"
+        className={`${dentroHeader ? 'absolute top-1/2 -translate-y-1/2' : 'fixed top-4'} left-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-md bg-[#ffffff00] text-white shadow-sm transition-colors hover:bg-[#343a40] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c66bff]`}
         aria-label={menuMontado && !fechando ? 'Fechar menu' : 'Abrir menu'}
         aria-expanded={menuMontado && !fechando}
         aria-controls="sidebar-geral"
