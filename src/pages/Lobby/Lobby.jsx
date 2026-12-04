@@ -43,7 +43,7 @@ const Lobby = () => {
 
       <div className="flex min-h-screen flex-col xl:ml-[220px]">
 
-        <main className="w-full flex-1 py-6">
+        <main className="w-full flex-1 animate-lobby-entrada py-6 motion-reduce:animate-none">
           <section className="mb-6 w-full border-b border-white/[.12] px-3 pb-4 md:px-6" aria-label="Saudação">
             <h1 className="m-0 text-xl font-semibold sm:text-2xl">Olá, visitante</h1>
           </section>
