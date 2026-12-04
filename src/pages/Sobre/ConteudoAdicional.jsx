@@ -10,6 +10,7 @@ const ConteudoAdicional = () => {
   const [funcionalidadesImplementadas, setFuncionalidadesImplementadas] = useState([])
   const [funcionalidadesFuturas, setFuncionalidadesFuturas] = useState([])
   const [indiceFuncionalidade, setIndiceFuncionalidade] = useState(0)
+  const [indiceFuncionalidadeFutura, setIndiceFuncionalidadeFutura] = useState(0)
 
   useEffect(() => {
     const buscarFuncionalidades = async () => {
@@ -23,6 +24,7 @@ const ConteudoAdicional = () => {
   }, [])
 
   const funcionalidadeAtual = funcionalidadesImplementadas[indiceFuncionalidade]
+  const funcionalidadeFuturaAtual = funcionalidadesFuturas[indiceFuncionalidadeFutura]
 
   return (
     <div className="min-h-screen bg-[#0b0b0f] font-sans leading-[1.6] text-white">
@@ -40,7 +42,7 @@ const ConteudoAdicional = () => {
         </section>
 
         <section className="border-t border-white/[.12] py-12 revelar-ao-rolar" aria-labelledby="implementadas-titulo">
-          <div className="mb-4">
+          <div className="mb-8 text-center">
             <span className="text-[.76rem] font-bold tracking-[.12em] text-[#c66bff]">NO PROTÓTIPO</span>
             <h2 id="implementadas-titulo" className="mt-2 mb-2 text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-tight">Funcionalidades implementadas</h2>
             <p className="mb-0 text-[#c4c4ce]">Recursos presentes na interface atual, com dados e interações demonstrativos.</p>
@@ -80,16 +82,41 @@ const ConteudoAdicional = () => {
         </section>
 
         <section className="border-t border-white/[.12] py-12 revelar-ao-rolar" aria-labelledby="futuras-titulo">
-          <div className="mb-4">
+          <div className="mb-8 text-center">
             <span className="text-[.76rem] font-bold tracking-[.12em] text-[#c66bff]">ROADMAP</span>
             <h2 id="futuras-titulo" className="mt-2 mb-2 text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-tight">Funcionalidades futuras</h2>
             <p className="mb-0 text-[#c4c4ce]">Objetivos planejados para versões futuras; ainda não estão implementados ou conectados.</p>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {funcionalidadesFuturas.map((funcionalidade) => (
-              <FuncionalidadeFuturaCard key={funcionalidade.nome} funcionalidade={funcionalidade} />
-            ))}
+          <div className="mx-auto grid max-w-3xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3" role="region" aria-roledescription="carrossel" aria-label="Funcionalidades futuras">
+            <button
+              type="button"
+              onClick={() => setIndiceFuncionalidadeFutura((indiceFuncionalidadeFutura - 1 + funcionalidadesFuturas.length) % funcionalidadesFuturas.length)}
+              disabled={!funcionalidadesFuturas.length}
+              aria-label="Funcionalidade futura anterior"
+              className="grid h-10 w-10 place-items-center rounded-full bg-[#7724c833] text-2xl text-white transition-colors hover:bg-[#8e19f6] disabled:opacity-40"
+            >
+              ‹
+            </button>
+
+            {funcionalidadeFuturaAtual && (
+              <div aria-live="polite">
+                <FuncionalidadeFuturaCard
+                  key={funcionalidadeFuturaAtual.nome}
+                  funcionalidade={funcionalidadeFuturaAtual}
+                />
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setIndiceFuncionalidadeFutura((indiceFuncionalidadeFutura + 1) % funcionalidadesFuturas.length)}
+              disabled={!funcionalidadesFuturas.length}
+              aria-label="Próxima funcionalidade futura"
+              className="grid h-10 w-10 place-items-center rounded-full bg-[#7724c833] text-2xl text-white transition-colors hover:bg-[#8e19f6] disabled:opacity-40"
+            >
+              ›
+            </button>
           </div>
 
           <p className="mt-3 mb-0 flex items-start gap-2 text-sm text-[#d8b4fe]">
